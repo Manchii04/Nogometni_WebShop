@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Nogometni Webshop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <h1>⚽ Premium Nogometni Webshop</h1>
+</div>
+
+<div class="container">
+    
+    <div id="korak1">
+        <div class="step-indicator">Korak 1 od 3: Odabir opreme</div>
+        
+        <div class="kategorije-tab">
+            <input type="radio" name="kategorija" id="kat_dresovi" onclick="promjena(0)" checked> 
+            <label for="kat_dresovi">Dresovi</label>
+            
+            <input type="radio" name="kategorija" id="kat_kopacke" onclick="promjena(1)"> 
+            <label for="kat_kopacke">Kopačke</label>
+        </div>
+
+        <div class="row">
+            <div class="col-sm" id="mojiDresovi">
+                <h3>Nogometni dresovi</h3>
+                <label class="product-item">
+                    <input type="checkbox" name="dresovi" title="Dres Real Madrid" value="110"> 
+                    Real Madrid (110 €)
+                </label>
+                <label class="product-item">
+                    <input type="checkbox" name="dresovi" title="Dres Barcelona" value="110"> 
+                    Barcelona (110 €)
+                </label>
+                <label class="product-item">
+                    <input type="checkbox" name="dresovi" title="Dres Hrvatska" value="95"> 
+                    Reprezentacija Hrvatske (95 €)
+                </label>
+            </div>
+
+            <div class="col-sm" id="mojeKopacke">
+                <h3>Kopačke</h3>
+                <table>
+                    <tr>
+                        <td>Nike Mercurial (160 €)</td>
+                        <td class="qty-td"><input type="text" title="mercurial_160" value="0" id="mercurial"></td>
+                        <td>kom.</td>
+                    </tr>
+                    <tr>
+                        <td>Adidas Predator (145 €)</td>
+                        <td class="qty-td"><input type="text" title="predator_145" value="0" id="predator"></td>
+                        <td>kom.</td>
+                    </tr>
+                    <tr>
+                        <td>Puma Future (130 €)</td>
+                        <td class="qty-td"><input type="text" title="future_130" value="0" id="future"></td>
+                        <td>kom.</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        
+        <div class="action-bar">
+            <button class="btn-primary" onclick="idiNaKorak2()">Dalje: Unos podataka ➔</button>
+        </div>
+    </div>
+
+    <div id="korak2">
+        <div class="step-indicator">Korak 2 od 3: Osobni podaci</div>
+        
+        <div class="row">
+            <div class="col-sm form-box">
+                <label for="ime">Ime:</label>
+                <input type="text" id="ime" placeholder="Vaše ime">
+                
+                <label for="prezime">Prezime:</label>
+                <input type="text" id="prezime" placeholder="Vaše prezime">
+                
+                <p class="form-label">Spol:</p>
+                <div class="radio-group">
+                    <input name="spolovi" type="radio" value="m" id="spol_m"> <label for="spol_m">Muško</label>
+                    <input name="spolovi" type="radio" value="z" id="spol_z"> <label for="spol_z">Žena</label>
+                </div>
+                
+                <label for="gradovi" class="form-label">Grad isporuke:</label>
+                <select id="gradovi">
+                    <option value="">Odaberite grad</option>
+                    <option value="zg">Zagreb</option>
+                    <option value="st">Split</option>
+                    <option value="ri">Rijeka</option>
+                    <option value="os">Osijek</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="action-bar">
+            <button class="btn-secondary" onclick="vratiNaKorak1()">🡠 Nazad na proizvode</button>
+            <button class="btn-primary" onclick="zavrsiKupovinu()">Završi kupovinu i prikaži košaricu ➔</button>
+        </div>
+    </div>
+
+    <div id="korak3">
+        <div class="step-indicator">Korak 3 od 3: Vaša košarica</div>
+        
+        <div class="receipt-box">
+            <h3>Podaci o naručitelju</h3>
+            <div id="podaci_kupca" class="customer-info"></div>
+            <hr>
+            <h3>Stavke narudžbe</h3>
+            <div id="rezultat_kupovine">
+                <table id="moja_tablica" class="cart-table">
+                    </table>
+            </div>
+            
+            <div id="total" class="total-price">Ukupno: 0 €</div>
+        </div>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
